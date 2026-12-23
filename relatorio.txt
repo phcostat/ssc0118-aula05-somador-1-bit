@@ -1,0 +1,33 @@
+Aula 05 - Somador Completo
+
+Aluno: Pedro Henrique Costa Teixeira
+
+Objetivo do projeto: Implementar e testar o circuito lógico de um Somador Completo (Full Adder), capaz de realizar a soma entre dois bits considerando também um Carry In (transporte de entrada). Após a implementação e validação do circuito, o projeto foi utilizado posteriormente como bloco lógico reutilizável (“Block Symbol/File”) em sistemas maiores desenvolvidos no Quartus, como o somador de palavras de 4 bits da Aula 06. Lógica utilizada: O circuito do somador completo recebe três entradas: A, B e Cin (Carry In). O objetivo do sistema é realizar a soma binária:
+
+A + B + Cin
+
+gerando duas saídas:
+
+S (Soma): resultado da soma do bit atual;
+Cout (Carry Out): transporte gerado para a próxima operação.
+
+Para encontrar a solução lógica do circuito, foi utilizada a tabela verdade com os 8 possíveis casos de combinação entre as entradas A, B e Cin. A partir da análise da tabela, foi possível simplificar as expressões booleanas responsáveis pelas saídas do sistema.
+
+A saída da soma (S) foi implementada utilizando operações XOR, pois a soma binária segue exatamente a lógica de uma soma exclusiva entre os bits envolvidos. Já a saída Cout foi construída utilizando portas AND e OR, permitindo identificar corretamente os casos em que ocorre transporte para a próxima casa binária. As expressões simplificadas utilizadas foram:
+
+S = A ⊕ B ⊕ Cin
+Cout = (A · B) + (Cin · (A ⊕ B))
+
+Após os testes em hardware e validação da tabela verdade, o circuito demonstrou funcionamento correto em todos os casos possíveis de entrada, servindo posteriormente como base modular para projetos mais complexos desenvolvidos na disciplina.
+
+Placa utilizada: Placa Pequena (DE0-CV)
+Cyclone V: 5CEBA4F23C7
+
+Inputs:
+	A - PIN_U13 / SW0
+	B - PIN_V13 / SW1
+	Cin - PIN_T13 / SW2
+
+Outputs:
+	S - PIN_AA2 / LEDR0
+	Cout - PIN_AA1 / LEDR1
